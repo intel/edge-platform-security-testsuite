@@ -35,7 +35,7 @@
         <!-- Pinned version, installed by deploy/setup/setup_sut_windows.ps1 (AES-NI test); not -->
         <!-- staged by deploy_tools.py. To change the version, take the url and sha256 of the -->
         <!-- Win64OpenSSL_Light-*.msi entry from https://slproweb.com/download/win32_openssl_hashes.json -->
-        <link description="Win64 OpenSSL Light 3.5.9 MSI (Shining Light Productions)" sha256="3f0a32f0f09078805e7470ccfe8d3f4f4f09e498416177d339bd10fc2a95331b">https://slproweb.com/download/Win64OpenSSL_Light-3_5_9.msi</link>
+        <link description="Win64 OpenSSL Light 3.5.10 MSI (Shining Light Productions)" sha256="9b0da8eeb0f8f7714060559271ebdec4e8576d89619659d0b721522c4311f6c3">https://slproweb.com/download/Win64OpenSSL_Light-3_5_10.msi</link>
     </component>
     <component name="AMISCE_Windows">
         <link description="AMI AMISCE for WINDOWS SUT -- AMI Aptio BIOS ONLY (press [S] to skip on any other BIOS). NOT downloadable; AMI NDA package, request it from AMI or your BIOS vendor.">Drop the whole SceWin.7z package into Downloads/. </link>

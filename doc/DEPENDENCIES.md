@@ -138,7 +138,6 @@ names differ with the current list):
 ```
 Source folder: .../Downloads
 Current OS: linux
-Platform: PTL (CPU family 6 model 0xCC)
 Tools in config: 7
 Skipped (wrong OS): 1        ← MEInfoWin64.exe auto-skipped (Windows-only)
 Tools to deploy: 6
@@ -148,7 +147,7 @@ Tools to deploy: 6
 [OK]   FPT -> .../Tools
 [OK]   getsec64.efi -> .../Tools
 [OK]   Tpm2ProvFilesCBnT_v1.2.3/ -> .../Tools/Tpm2ProvFilesCBnT (renamed)
-[OK]   PTL_SINIT_v1_21_17_20251016_REL.bin -> .../Tools/SINIT.bin (renamed)
+[OK]   PW SINIT source PTL_SINIT_v2_21_4_20261118_REL_NT_O1.PW_v2_21_4_20261118_LLVM.bin -> .../Tools/SINIT.bin (staged)
 --------------------------------------------------
 Done. 6/6 tools deployed successfully.
 
