@@ -167,6 +167,7 @@ class TestEC62443TXTFuncSUT(SUTBaseTest):
     )
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) TXT is supported from PTL onwards; earlier platforms (e.g. MTL-H) are not supported.",
         "1.0)  SUT flashed with latest release IFWI and booted to Ubuntu OS.",
         "1.1)  BIOS knobs before the run (bios_knobs.yaml -> txt; test_runner.py pre-flight sets them): "
         "VT-d, Total Memory Encryption (vPro), Intel Trusted Execution Technology, Alias Check Request = Enabled; "

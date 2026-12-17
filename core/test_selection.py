@@ -61,6 +61,9 @@ SUITE_NOTES = {
     "rpmc": "needs an IFWI built in MFIT with RPMC FW Supported = Yes and RPMC Rebinding Enabled = Yes",
     "eom": "needs an IFWI built with HW Binding disabled",
     "csme": "needs the UPID OEM ID and Refurbish Counter noted from the IFWI in MFIT, and MEInfo on the SUT",
+    "txt": "TXT is supported from PTL onwards -- not supported on earlier platforms (e.g. MTL-H)",
+    "measured_boot": "before PTL (e.g. MTL-H) with the PTT IFWI: fTPM needs no BIOS change (default); "
+                     "dTPM needs a MANUAL BIOS change -- disable PTT / TPM Device Selection = dTPM before the run",
 }
 
 # (marker, menu label) in runner menu order.

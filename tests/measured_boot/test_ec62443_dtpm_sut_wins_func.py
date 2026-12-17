@@ -123,6 +123,8 @@ class TestEC62443dTPMWinsSUTFunc(BaseTest):
     ITERATIONS = 5
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) Before PTL (e.g. MTL-H) with the PTT IFWI: MANUAL BIOS change needed --",
+        "      F2 -> disable PTT / TPM Device Selection = dTPM, Save & Exit (F4).",
         "1.0)  Build dTPM IFWI (MFIT: Platform Protection → TPMs → TPM Technology = dTPM).",
         "1.1)  Intel PTT Configuration → Intel PTT Supported = No.",
         "1.2)  Build IFWI and flash to the SUT.",
