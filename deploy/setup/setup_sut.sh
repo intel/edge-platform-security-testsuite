@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 # =============================================================================
-# deploy/setup/setup_sut.sh — One-time SUT setup for firmware validation (SUT-only)
+# deploy/setup/setup_sut.sh — One-time SUT setup for Edge-Platform-Security-Test-suite (SUT-only)
 #
 # Run this ONCE on the SUT before running any SUT-only test cases.
 # It is safe to re-run — all steps are idempotent.
@@ -77,7 +77,7 @@ fail() { echo -e "${RED}[FAIL]${NC} $*"; exit 1; }
 info() { echo -e "       $*"; }
 
 echo "=============================================="
-echo " Firmware Validation — SUT One-Time Setup"
+echo " Edge-Platform-Security-Test-suite — SUT One-Time Setup"
 echo "=============================================="
 echo ""
 
@@ -514,7 +514,7 @@ chmod +x "${RESUME_RUNNER}"
 # after their reboot.
 cat > "${SERVICE_DEST}" << SVCEOF
 [Unit]
-Description=Firmware Validation Test Resume
+Description=Edge-Platform-Security-Test-suite Test Resume
 After=network.target local-fs.target
 
 [Service]
