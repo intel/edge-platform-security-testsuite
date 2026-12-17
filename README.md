@@ -1,4 +1,4 @@
-﻿# IEC 62443-4-2 Platform Security Test Framework
+﻿# Edge-Platform-Security-Test-suite — IEC 62443-4-2 Platform Security Tests
 
 pytest-based tests for platform/BIOS security features (measured boot, TME, AES-NI, TXT, VT-d,
 CSME, RPMC, Secure Debug, EOM, capsule update, BIOS resiliency, HLAT, CET, PAVP, HDCP), mapped to
@@ -8,7 +8,7 @@ IEC 62443-4-2 component requirements. All 24 test cases run directly on the boar
 ## Project Structure
 
 ```
-edge-platform-security-toolsuite/
+edge-platform-security-testsuite/
 │
 ├── tests/
 │   ├── aesni/                    # AES-NI tests

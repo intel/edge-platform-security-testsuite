@@ -58,7 +58,7 @@ PRE-TEST (manual, performed before running this script)
 
 RUN (Administrator Command Prompt or PowerShell on Windows SUT)
 ---
-  cd C:\\path\\to\\asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python -m pytest tests/rpmc/test_ec62443_rpmc_sut_wins_func.py \\
       -v -s --setup-confirmed --yes
 """

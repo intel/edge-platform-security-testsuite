@@ -141,6 +141,7 @@ class TestEC62443fTPMPTTSUT(SUTBaseTest):
     EXPECTED_BANK = "SHA256"
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) Before PTL (e.g. MTL-H) with the PTT IFWI: fTPM is the default -- no BIOS change needed.",
         "1.0)  Flash IFWI image to the SUT board.",
         "      - IFWI: Bootguard 5 EXTERNAL release — RPSF_SEP5 variant.",
         "      - Any version from the current BOM release is acceptable (no",

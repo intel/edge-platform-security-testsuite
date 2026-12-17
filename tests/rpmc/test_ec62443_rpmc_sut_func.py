@@ -60,7 +60,7 @@ PRE-TEST (manual, performed before running this script)
 
 RUN (on SUT directly, NOT via SSH from remote host)
 ---
-  cd /path/to/asrock_repo
+  cd /path/to/edge-platform-security-testsuite
   python3 -m pytest tests/rpmc/test_ec62443_rpmc_sut_func.py -v -s --setup-confirmed --yes
 """
 
