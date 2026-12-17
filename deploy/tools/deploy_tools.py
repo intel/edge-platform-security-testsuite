@@ -177,7 +177,6 @@ def load_config(xml_path: str) -> Tuple[Path, List[Dict]]:
 
     # Download links live in a sibling file (download_links.xml), not here.
     download_components = load_download_links(xml_path)
-    platform_name, _ = detect_platform(xml_path)
 
     # Read tool entries
     tools = []
@@ -203,18 +202,10 @@ def load_config(xml_path: str) -> Tuple[Path, List[Dict]]:
                       if tool_elem.find("match") is not None else "version")
         source_elem = tool_elem.find("source_name")
         source_name = source_elem.text.strip() if source_elem is not None and source_elem.text else None
-        platform_unknown = False
-        if source_name and "{platform}" in source_name:
-            if platform_name:
-                source_name = source_name.replace("{platform}", platform_name)
-            else:
-                # Unknown CPU: accept any file containing the staged stem (e.g. *SINIT*.bin).
-                source_name, match_mode, platform_unknown = filename, "contains", True
 
         tools.append({
             "filename": filename,
             "source_name": source_name or filename,
-            "platform_unknown": platform_unknown,
             "destination": expand_path(dest_elem.text.strip()),
             "type": (tool_elem.find("type").text.strip().lower()
                      if tool_elem.find("type") is not None else "file"),
@@ -249,49 +240,6 @@ def get_current_os() -> str:
     if sys.platform.startswith('win'):
         return 'windows'
     return 'linux'
-
-
-_CPUINFO_FIELD = re.compile(r'^(vendor_id|cpu family|model)\s*:\s*(\S+)', re.MULTILINE)
-# PROCESSOR_IDENTIFIER, e.g. "Intel64 Family 6 Model 204 Stepping 1, GenuineIntel"
-_WIN_CPU_ID = re.compile(r'Family\s+(\d+)\s+Model\s+(\d+).*GenuineIntel', re.IGNORECASE)
-
-
-def detect_cpu() -> Optional[Tuple[int, int]]:
-    """Return (family, model) of the Intel CPU this runs on, or None if not readable."""
-    if get_current_os() == 'windows':
-        m = _WIN_CPU_ID.search(os.environ.get('PROCESSOR_IDENTIFIER', ''))
-        return (int(m.group(1)), int(m.group(2))) if m else None
-    try:
-        text = Path('/proc/cpuinfo').read_text(encoding='utf-8', errors='replace')
-    except OSError:
-        return None
-    fields: Dict[str, str] = {}
-    for key, value in _CPUINFO_FIELD.findall(text):
-        fields.setdefault(key, value)
-    if fields.get('vendor_id') != 'GenuineIntel':
-        return None
-    try:
-        return int(fields['cpu family']), int(fields['model'])
-    except (KeyError, ValueError):
-        return None
-
-
-def detect_platform(xml_path: str) -> Tuple[Optional[str], Optional[Tuple[int, int]]]:
-    """Match the CPU against <platforms> in tools.xml. Returns (platform name or None, cpu)."""
-    cpu = detect_cpu()
-    platforms = ET.parse(xml_path).getroot().find("platforms")
-    if cpu is None or platforms is None:
-        return None, cpu
-    for elem in platforms.findall("platform"):
-        try:
-            family = int(elem.get("family", ""), 0)
-            models = {int(m, 0) for m in elem.get("models", "").split(",") if m.strip()}
-        except ValueError:
-            print(f"Warning: Skipping invalid <platform> entry in tools.xml: {ET.tostring(elem, encoding='unicode').strip()}")
-            continue
-        if cpu[0] == family and cpu[1] in models and elem.get("name"):
-            return elem.get("name").strip(), cpu
-    return None, cpu
 
 
 # Marks an Intel ACM build as Production Worthy, e.g.
@@ -549,7 +497,7 @@ def _any_ext_pattern(filename: str) -> re.Pattern:
 
 def _contains_pattern(filename: str) -> re.Pattern:
     """Match any filename that contains the stem and has the same extension, e.g.
-    SINIT.bin matches PTL_SINIT_v1_21_18_..._signed.bin. Used when the platform is unknown."""
+    SINIT.bin matches PTL_SINIT_v1_21_18_..._signed.bin."""
     stem = Path(filename).stem
     suffix = Path(filename).suffix
     return re.compile(r'^.*' + re.escape(stem) + r'.*' + re.escape(suffix) + r'$', re.IGNORECASE)
@@ -557,12 +505,12 @@ def _contains_pattern(filename: str) -> re.Pattern:
 
 def _file_pattern(filename: str, match_mode: str) -> re.Pattern:
     """Return the compiled regex for a non-exact file match_mode
-    ('version', 'prefix', 'any_ext', or 'contains')."""
+    ('version', 'prefix', 'any_ext', 'contains', or 'pw')."""
     if match_mode == "prefix":
         return _prefix_pattern(filename)
     if match_mode == "any_ext":
         return _any_ext_pattern(filename)
-    if match_mode == "contains":
+    if match_mode in ("contains", "pw"):
         return _contains_pattern(filename)
     return _version_pattern(filename)
 
@@ -577,17 +525,19 @@ def find_matching_file(source_folder: Path, filename: str, match_mode: str = "ve
                   required) -- looser than "version", for inconsistently-named tools
       "any_ext" - match ANY filename sharing the same extension, ignoring the stem --
                   for tools with an unpredictable vendor-provided name
+    "pw"      - match only filenames marked Production Worthy (PW)
     """
-    # Try exact match first
+    # PW matching must use an explicitly marked source, not a staged SINIT.bin.
     exact = source_folder / filename
-    if exact.is_file():
+    if match_mode != "pw" and exact.is_file():
         return exact
 
     if match_mode == "exact":
         return None
 
-    pattern = _file_pattern(filename, match_mode)
-    matches = [f for f in source_folder.iterdir() if f.is_file() and pattern.match(f.name)]
+    matches = [f for f in source_folder.iterdir()
+               if f.is_file() and _file_pattern(filename, match_mode).match(f.name)
+               and (match_mode != "pw" or _PW_PATTERN.search(f.name))]
 
     if not matches:
         return None
@@ -858,7 +808,7 @@ def _find_in_zip(archive_path: Path, filename: str, match_mode: str = "version")
                     if member_basename.lower() == filename.lower():
                         results.append(member)
                 else:
-                    if pattern.match(member_basename):
+                    if pattern.match(member_basename) and (match_mode != "pw" or _PW_PATTERN.search(member_basename)):
                         results.append(member)
     except (zipfile.BadZipFile, OSError):
         pass
@@ -887,7 +837,7 @@ def _find_in_7z(archive_path: Path, filename: str, match_mode: str = "version") 
     def _matches(member_basename: str) -> bool:
         if match_mode == "exact":
             return member_basename.lower() == filename.lower()
-        return bool(pattern.match(member_basename))
+        return bool(pattern.match(member_basename)) and (match_mode != "pw" or bool(_PW_PATTERN.search(member_basename)))
 
     if HAS_PY7ZR:
         try:
@@ -1063,12 +1013,6 @@ def deploy_tools(xml_path: str) -> bool:
 
     print(f"Source folder: {source_folder}")
     print(f"Current OS: {current_os}")
-    platform_name, cpu = detect_platform(xml_path)
-    cpu_text = f"family {cpu[0]} model 0x{cpu[1]:02X}" if cpu else "not readable"
-    print(f"Platform: {platform_name or 'unknown'} (CPU {cpu_text})")
-    if not platform_name and any(t["platform_unknown"] for t in tools):
-        print("       [WARN] CPU not listed in <platforms> of tools.xml -- platform-specific files")
-        print("              (e.g. SINIT) are matched by name only; check the staged file fits this CPU.")
     print(f"Tools in config: {len(tools)}")
 
     # Filter tools by OS
@@ -1231,7 +1175,10 @@ def deploy_tools(xml_path: str) -> bool:
                         _make_writable(dest_file)
                         shutil.copy2(str(source_file), str(dest_file))
                         _make_writable(dest_file)
-                        if source_file.name != filename:
+                        if match_mode == "pw":
+                            print(f"[OK]   PW SINIT source {source_file.name} -> {dest_file} (staged)")
+                            results.append((label, "DEPLOYED", f"{dest_file} (staged from {source_file.name})"))
+                        elif source_file.name != filename:
                             print(f"[OK]   {source_file.name} -> {dest_file} (renamed)")
                             results.append((label, "DEPLOYED", f"{dest_file} (renamed from {source_file.name})"))
                         else:
@@ -1264,8 +1211,12 @@ def deploy_tools(xml_path: str) -> bool:
 
                     if success:
                         _make_writable(dest_file)
-                        print(f"[OK]   {filename} <- {archive_path.name} (extracted)")
-                        results.append((label, "DEPLOYED", f"{dest_file} (extracted from {archive_path.name})"))
+                        if match_mode == "pw":
+                            print(f"[OK]   PW SINIT source {member_name} -> {dest_file} (from {archive_path.name})")
+                            results.append((label, "DEPLOYED", f"{dest_file} (staged from {member_name} in {archive_path.name})"))
+                        else:
+                            print(f"[OK]   {filename} <- {archive_path.name} (extracted)")
+                            results.append((label, "DEPLOYED", f"{dest_file} (extracted from {archive_path.name})"))
                         success_count += 1
                         deployed = True
                     else:
@@ -1275,7 +1226,9 @@ def deploy_tools(xml_path: str) -> bool:
 
                 # Not found in Downloads/archives - check if already staged in Tools from a prior run
                 existing_file = destination / filename
-                if existing_file.is_file():
+                if match_mode == "pw" and existing_file.is_file():
+                    print(f"[WARN] Existing {existing_file} ignored; no PW SINIT source found in {source_folder}.")
+                if existing_file.is_file() and match_mode != "pw":
                     print(f"[OK]   {filename} already in {destination} (skipped -- not found in {source_folder})")
                     results.append((label, "DEPLOYED", f"{existing_file} (already present, skipped re-copy)"))
                     success_count += 1
@@ -1289,6 +1242,8 @@ def deploy_tools(xml_path: str) -> bool:
                         continue
 
                 # Not found - prompt user with download links
+                if match_mode == "pw":
+                    print(f"[MISS] No PW SINIT source found in {source_folder}; NPW/DBG candidates are ignored.")
                 retry = prompt_not_found(filename, tool.get("downloads", []),
                                          optional_reason=tool.get("optional_reason"))
                 if not retry:

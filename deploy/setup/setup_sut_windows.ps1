@@ -392,7 +392,30 @@ else {
                     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
                     $partPath = "$msiPath.part"
                     $ProgressPreference = 'SilentlyContinue'
-                    Invoke-WebRequest -Uri $msiUrl -OutFile $partPath -UseBasicParsing -TimeoutSec 300
+                    try {
+                        Invoke-WebRequest -Uri $msiUrl -OutFile $partPath -UseBasicParsing -TimeoutSec 300
+                    }
+                    catch {
+                        # slproweb deletes superseded builds; take the newest patch of the same major.minor line.
+                        if ($msiName -notmatch '^(Win64OpenSSL_Light-\d+_\d+_)') { throw }
+                        $prefix = $Matches[1]
+                        Write-Warn "Pinned $msiName is no longer available ($($_.Exception.Message)); looking up the latest ${prefix}* build ..."
+                        $hashes = Invoke-RestMethod -Uri 'https://slproweb.com/download/win32_openssl_hashes.json' -UseBasicParsing -TimeoutSec 60
+                        $latest = $hashes.files.PSObject.Properties |
+                            Where-Object { $_.Name -match ('^' + [regex]::Escape($prefix) + '(\d+)\.msi$') } |
+                            Sort-Object { [int]($_.Name -replace '^.*_(\d+)\.msi$', '$1') } -Descending |
+                            Select-Object -First 1
+                        if (-not $latest -or $latest.Value.url -notlike 'https://slproweb.com/*' -or -not $latest.Value.sha256) {
+                            throw "no ${prefix}*.msi found in slproweb's hash list -- update OpenSSL_Windows in $LinksXml"
+                        }
+                        $msiUrl    = $latest.Value.url
+                        $msiSha256 = $latest.Value.sha256
+                        $msiName   = $latest.Name
+                        $msiPath   = Join-Path $DownloadsDir $msiName
+                        $partPath  = "$msiPath.part"
+                        Write-Info "Downloading $msiUrl ..."
+                        Invoke-WebRequest -Uri $msiUrl -OutFile $partPath -UseBasicParsing -TimeoutSec 300
+                    }
                     Move-Item -LiteralPath $partPath -Destination $msiPath -Force
                 }
             }
