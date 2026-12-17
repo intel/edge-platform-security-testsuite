@@ -52,7 +52,7 @@ place — no separate copy or working directory needs to be configured.
 
 RUN (Administrator PowerShell)
 ---
-  cd C:\\path\\to\\asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python -m pytest tests/aesni/test_ec62443_aesni_sut_wins_func.py \\
       -v -s --setup-confirmed --yes
 """

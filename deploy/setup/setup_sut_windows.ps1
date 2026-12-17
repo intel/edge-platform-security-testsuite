@@ -106,7 +106,7 @@ function Find-SystemPython {
 # ------------------------------------------------------------------
 $RepoRoot = (Get-Location).Path
 if (-not (Test-Path (Join-Path $RepoRoot 'requirements.txt'))) {
-    Write-Fail "requirements.txt not found in $RepoRoot`n       Run this script from the repo root, e.g.:`n         cd edge-platform-security-toolsuite`n         .\deploy\setup\setup_sut_windows.ps1"
+    Write-Fail "requirements.txt not found in $RepoRoot`n       Run this script from the repo root, e.g.:`n         cd edge-platform-security-testsuite`n         .\deploy\setup\setup_sut_windows.ps1"
 }
 
 if (-not $VenvDir) {

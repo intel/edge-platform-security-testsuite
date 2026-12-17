@@ -8,7 +8,7 @@ IEC 62443-4-2 component requirements. All 24 test cases run directly on the boar
 ## Project Structure
 
 ```
-edge-platform-security-toolsuite/
+edge-platform-security-testsuite/
 │
 ├── tests/
 │   ├── aesni/                    # AES-NI tests
