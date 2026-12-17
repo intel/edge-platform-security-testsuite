@@ -117,6 +117,7 @@ class TestEC62443fTPMPTTWinsSUTFunc(BaseTest):
     ITERATIONS = 5
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) Before PTL (e.g. MTL-H) with the PTT IFWI: fTPM is the default -- no BIOS change needed.",
         "1.0)  Flash IFWI (Bootguard 5 EXTERNAL — RPSF_SEP5) and deploy Windows image.",
         "2.0)  Power ON, boot SUT to Windows OS.",
         "3.0)  Enable UEFI Secure Boot — run ON the SUT (elevated PowerShell,",
