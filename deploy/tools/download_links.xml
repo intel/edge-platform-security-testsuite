@@ -4,13 +4,14 @@
 <!-- <component> tags; kept separate so link updates never touch tool definitions. -->
 <downloads>
     <component name="VTInfo">
-        <link description="VT Info Tool v1.1.83">https://cdrdv2.intel.com/v1/dl/getContent/640214/640215?filename=VtInfo_v1.1.83.zip</link>
+        <link description="Kit page (sign-in required): Intel ME Compliance and Debug Kit -- lists every component, including Client Intel VT Info">https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=925503</link>
+        <link description="Client Intel VT Info v1.1.83 (VtInfo_v1.1.83.zip, sign-in required)">https://cdrdv2.intel.com/v1/dl/getContent/925503/640215?filename=VtInfo_v1.1.83.zip</link>
     </component>
     <component name="CSMEKits">
         <link description="Intel CSME Consumer kits 2026 WW01 (requires NDA access)">https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip</link>
     </component>
     <component name="TXTProvKits">
-        <link description="TPM Provisioning kits 05282026">https://cdrdv2.intel.com/v1/dl/getContent/914993/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_05282026.zip</link>
+        <link description="Client TXT Debug TPM Provisioning Kit 12012026 (sign-in required)">https://cdrdv2.intel.com/v1/dl/getContent/830392/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_12012026.zip</link>
     </component>
     <component name="PTL_ACM">
         <link description="PTL Startup ACM 1.21.18">https://cdrdv2.intel.com/v1/dl/getContent/914993/892533?filename=PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip</link>
