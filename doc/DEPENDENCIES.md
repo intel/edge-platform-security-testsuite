@@ -81,13 +81,13 @@ the file in by hand.
 
 | Staged as (in `Tools/`) | OS | Also copied to the EFI partition | Needed by | Package (component) |
 |---|---|---|---|---|
-| `VTInfo.efi` + `vt-tests` | both | `EFI/` | VT-d (`virtualization`) | [VtInfo_v1.1.83.zip](https://cdrdv2.intel.com/v1/dl/getContent/640214/640215?filename=VtInfo_v1.1.83.zip) (`VTInfo`) |
+| `VTInfo.efi` + `vt-tests` | both | `EFI/` | VT-d (`virtualization`) | [VtInfo_v1.1.83.zip](https://cdrdv2.intel.com/v1/dl/getContent/925503/640215?filename=VtInfo_v1.1.83.zip) from the [Intel ME Compliance and Debug Kit](https://www.intel.com/content/www/us/en/secure/design/confidential/software-kits/kit-details.html?kitId=925503) (`VTInfo`) |
 | `MEInfo` (Linux binary) | Linux | — | CSME UPID, RPMC, Secure Debug | [Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip](https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip) (`CSMEKits`) |
 | `MEInfo.exe` | Windows | — | CSME UPID, RPMC | [Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip](https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip) (`CSMEKits`) |
 | `MEInfo.efi` | both | `EFI/` | EOM | [Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip](https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip) (`CSMEKits`) |
 | `Fpt.efi` | both | `EFI/` | EOM | [Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip](https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip) (`CSMEKits`) |
-| `getsec64.efi` | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_05282026.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_05282026.zip) (`TXTProvKits`) |
-| `Tpm2ProvFilesCBnT/` (folder) | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_05282026.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_05282026.zip) (`TXTProvKits`) |
+| `getsec64.efi` | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_12012026.zip](https://cdrdv2.intel.com/v1/dl/getContent/830392/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_12012026.zip) (`TXTProvKits`) |
+| `Tpm2ProvFilesCBnT/` (folder) | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_12012026.zip](https://cdrdv2.intel.com/v1/dl/getContent/830392/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_12012026.zip) (`TXTProvKits`) |
 | `PTL_SINIT.bin` | both | `EFI/` | TXT | [PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/892533?filename=PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip) (`PTL_ACM`) |
 | `BIOS_release.cap` (any `.cap` name) | Linux | `EFI/` | BIOS capsule update (`firmware`) | not downloadable — request from your Intel representative (`BIOSCapsule`) |
 | `CapsuleApp.efi` | Linux | `EFI/` | BIOS capsule update (`firmware`) | not downloadable — build from [edk2/MdeModulePkg/Application/CapsuleApp](https://github.com/tianocore/edk2/tree/master/MdeModulePkg/Application/CapsuleApp) (`CapsuleApp`) |

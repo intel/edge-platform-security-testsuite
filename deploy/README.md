@@ -1,6 +1,6 @@
 # deploy/ — SUT provisioning scripts
 
-Run every command from the **repo root** (`edge-platform-security-toolsuite/`).
+Run every command from the **repo root** (`edge-platform-security-testsuite/`).
 Full walkthrough: [doc/TEST_GUIDE.md](../doc/TEST_GUIDE.md) (§2 Linux, §3 Windows).
 
 After `setup/`, you normally only run `python3 test_runner.py` (Windows: `python test_runner.py`):

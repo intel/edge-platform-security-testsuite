@@ -3,7 +3,7 @@
 
 <#
 .SYNOPSIS
-    deploy/setup/setup_sut_windows.ps1 — One-time SUT setup for firmware validation (Windows SUT-only)
+    deploy/setup/setup_sut_windows.ps1 — One-time SUT setup for Edge-Platform-Security-Test-suite (Windows SUT-only)
 
 .DESCRIPTION
     Windows counterpart to deploy/setup/setup_sut.sh (which is Linux/bash-only and cannot run
@@ -106,7 +106,7 @@ function Find-SystemPython {
 # ------------------------------------------------------------------
 $RepoRoot = (Get-Location).Path
 if (-not (Test-Path (Join-Path $RepoRoot 'requirements.txt'))) {
-    Write-Fail "requirements.txt not found in $RepoRoot`n       Run this script from the repo root, e.g.:`n         cd edge-platform-security-toolsuite`n         .\deploy\setup\setup_sut_windows.ps1"
+    Write-Fail "requirements.txt not found in $RepoRoot`n       Run this script from the repo root, e.g.:`n         cd edge-platform-security-testsuite`n         .\deploy\setup\setup_sut_windows.ps1"
 }
 
 if (-not $VenvDir) {
@@ -117,7 +117,7 @@ $Requirements = Join-Path $RepoRoot 'requirements.txt'
 $PythonBin    = Join-Path $VenvDir 'Scripts\python.exe'
 
 Write-Host "=============================================="
-Write-Host " Firmware Validation -- Windows SUT One-Time Setup"
+Write-Host " Edge-Platform-Security-Test-suite -- Windows SUT One-Time Setup"
 Write-Host "=============================================="
 Write-Host ""
 

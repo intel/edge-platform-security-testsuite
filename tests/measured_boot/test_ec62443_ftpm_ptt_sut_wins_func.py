@@ -62,7 +62,7 @@ PRE-TEST (manual)
 
 RUN (on the Windows SUT — Administrator Command Prompt or PowerShell)
 ---
-  cd C:\\path\\to\\asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python -m pytest tests/measured_boot/test_ec62443_ftpm_ptt_sut_wins_func.py \\
       -v -s --setup-confirmed --yes
 """
@@ -117,6 +117,7 @@ class TestEC62443fTPMPTTWinsSUTFunc(BaseTest):
     ITERATIONS = 5
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) Before PTL (e.g. MTL-H) with the PTT IFWI: fTPM is the default -- no BIOS change needed.",
         "1.0)  Flash IFWI (Bootguard 5 EXTERNAL — RPSF_SEP5) and deploy Windows image.",
         "2.0)  Power ON, boot SUT to Windows OS.",
         "3.0)  Enable UEFI Secure Boot — run ON the SUT (elevated PowerShell,",

@@ -141,6 +141,8 @@ class TestEC62443dTPMSUT(SUTBaseTest):
     EXPECTED_BANK = "SHA256"
 
     PRE_TEST_CHECKLIST = [
+        "NOTE) Before PTL (e.g. MTL-H) with the PTT IFWI: MANUAL BIOS change needed --",
+        "      F2 -> disable PTT / TPM Device Selection = dTPM, Save & Exit (F4).",
         "1.0)  SUT booted to Ubuntu BSP Release OS.",
         "      - IFWI: Bootguard 5 EXTERNAL release — RPSF_SED5 variant.",
         "      - Any version from the current BOM release is acceptable (no",

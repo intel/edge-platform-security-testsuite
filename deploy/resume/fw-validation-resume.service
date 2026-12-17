@@ -25,7 +25,7 @@
 # =============================================================================
 
 [Unit]
-Description=Firmware Validation Test Resume
+Description=Edge-Platform-Security-Test-suite Test Resume
 # Run after basic filesystems; the EFI partition is waited for inside
 # deploy/resume/fw_validation_resume.sh, not by a hard dependency here.
 After=network.target local-fs.target

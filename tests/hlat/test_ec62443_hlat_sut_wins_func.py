@@ -48,7 +48,7 @@ TEST-STEPS (content of this script)
 
 RUN (on SUT directly, NOT via SSH from remote host)
 ---
-  cd /path/to/asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python3 -m pytest tests/hlat/test_ec62443_hlat_sut_wins_func.py -v -s --setup-confirmed --yes
 """
 
