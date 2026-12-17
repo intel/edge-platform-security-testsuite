@@ -8,6 +8,16 @@
         <efi_mount>/boot/efi</efi_mount>
     </config>
 
+    <!-- Platforms, detected from the CPU (family/model as in Linux arch/x86/include/asm/intel-family.h). -->
+    <!-- The detected name replaces {platform} in a tool's <source_name>. A CPU not listed here -->
+    <!-- falls back to any file whose name contains the stem of <filename> (with a warning). -->
+    <!-- Add a program by adding a line; uncomment a line only once its file prefix is confirmed. -->
+    <platforms>
+        <platform name="PTL" family="6" models="0xCC,0xE5"/>   <!-- Panther Lake -->
+        <platform name="PTL" family="6" models="0xD5"/>        <!-- Wildcat Lake: uses the PTL SINIT -->
+        <!-- <platform name="NVL" family="18" models="0x01,0x03"/> --> <!-- Nova Lake -->
+    </platforms>
+
     <!-- Download links: see deploy/tools/download_links.xml; edit that file (not this one) -->
     <!-- when a link changes; tools below reference its <component> names by name. -->
 
@@ -28,6 +38,8 @@
     <!--   to when copying onto the SUT EFI partition (e.g. "EFI" -> <efi_mount>/EFI/<filename>). -->
     <!--   Only set this for tools that are actually run from the UEFI shell -->
     <!--   (UEFI Shell can only read FAT volumes; see doc/DEPENDENCIES.md). -->
+    <!-- source_name: OPTIONAL. Name to search for in source_folder when it differs from the -->
+    <!--   staged <filename>; may hold {platform} (see <platforms>). Matched with <match>. -->
     <!-- optional_reason: OPTIONAL. Marks a tool that not every SUT needs; the text is the -->
     <!--   reason shown when it is not provided. A missing optional tool is reported as -->
     <!--   SKIPPED (not MISSING/FAIL) and does not make the run exit non-zero. -->
@@ -160,7 +172,10 @@
         <component>TXTProvKits</component>
     </tool>
     <tool>
-        <filename>PTL_SINIT.bin</filename>
+        <!-- SINIT ACM for the TXT test. Staged as SINIT.bin on every program (txt_config.yaml
+             sinit_binary); the source file is picked by the platform detected from the CPU. -->
+        <filename>SINIT.bin</filename>
+        <source_name>{platform}_SINIT.bin</source_name>
         <destination>./Tools</destination>
         <type>file</type>
         <os>both</os>

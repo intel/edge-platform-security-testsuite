@@ -75,7 +75,7 @@ ONE-TIME SETUP (SUT)
   2) fw-validation-resume.service:     deploy/resume/fw-validation-resume.service
   3) TPM provisioning files on EFI:    /boot/efi/EFI/Tpm2ProvFilesCBnT-20251217/
   4) getsec tool on EFI:               /boot/efi/EFI/getsec64_v2.0.71.efi
-  5) SINIT binary on EFI:              /boot/efi/EFI/<SINIT>.bin
+  5) SINIT binary on EFI:              /boot/efi/EFI/SINIT.bin
 
 CONFIG
 ------
@@ -90,7 +90,7 @@ PRE-TEST (manual, performed once before running)
           sudo cp -r Tpm2ProvFilesCBnT-20251217/ /boot/efi/EFI/
   3.0)  Copy getsec tool + SINIT binary to SUT EFI partition:
           sudo cp getsec64_v2.0.71.efi /boot/efi/EFI/
-          sudo cp PTL_SINIT_*.bin /boot/efi/EFI/
+          sudo cp <PLATFORM>_SINIT_*.bin /boot/efi/EFI/SINIT.bin   (deploy_tools.py does this)
   4.0)  startup.nsh installed at /boot/efi/startup.nsh (see deploy/resume/startup.nsh).
   5.0)  fw-validation-resume.service installed + enabled (see deploy/).
 

@@ -88,15 +88,19 @@ the file in by hand.
 | `Fpt.efi` | both | `EFI/` | EOM | [Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip](https://cdrdv2.intel.com/v1/dl/getContent/918226/918227?filename=Intel_Silicon_FW_Kit_PTL-H_2026WW07.4.01_ECG_CSME_SSE_26WW18.zip) (`CSMEKits`) |
 | `getsec64.efi` | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_05282026.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_05282026.zip) (`TXTProvKits`) |
 | `Tpm2ProvFilesCBnT/` (folder) | both | `EFI/` | TXT | [Client_TXT_Debug_TPM_Prov_Kit_05282026.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/830393?filename=Client_TXT_Debug_TPM_Prov_Kit_05282026.zip) (`TXTProvKits`) |
-| `PTL_SINIT.bin` | both | `EFI/` | TXT | [PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/892533?filename=PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip) (`PTL_ACM`) |
+| `SINIT.bin` (from `<PLATFORM>_SINIT….bin`) | both | `EFI/` | TXT | [PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip](https://cdrdv2.intel.com/v1/dl/getContent/914993/892533?filename=PTL_WCL_StartupACM_1.21.18_SINITACM_1.21.18.V3.zip) (`PTL_ACM`) |
 | `BIOS_release.cap` (any `.cap` name) | Linux | `EFI/` | BIOS capsule update (`firmware`) | not downloadable — request from your Intel representative (`BIOSCapsule`) |
 | `CapsuleApp.efi` | Linux | `EFI/` | BIOS capsule update (`firmware`) | not downloadable — build from [edk2/MdeModulePkg/Application/CapsuleApp](https://github.com/tianocore/edk2/tree/master/MdeModulePkg/Application/CapsuleApp) (`CapsuleApp`) |
 | `SceEfi64.efi` (optional) | Linux | `EFI/ubuntu/` | pre-flight BIOS knobs, **AMI BIOS only** | AMI NDA package `SceEfi.7z` (`AMISCE_Linux`) |
 | `SCEWIN_64.exe` + `amigendrv64.sys` (optional) | Windows | — | pre-flight BIOS knobs, **AMI BIOS only** | AMI NDA package `SceWin.7z` (`AMISCE_Windows`) |
 | `Coreinfo64.exe` | Windows | — | AES-NI (Windows) | [Coreinfo.zip](https://download.sysinternals.com/files/Coreinfo.zip), downloaded automatically (`Coreinfo`) |
 
-- Versioned names are accepted and renamed back, e.g. `VtInfo_v1.1.83.efi` → `VTInfo.efi`,
-  `PTL_SINIT_v1_21_17_….bin` → `PTL_SINIT.bin`; `MEInfo.exe` also matches `MEInfoWin64.exe`.
+- Versioned names are accepted and renamed back, e.g. `VtInfo_v1.1.83.efi` → `VTInfo.efi`;
+  `MEInfo.exe` also matches `MEInfoWin64.exe`.
+- SINIT is staged as `SINIT.bin` on every program. `deploy_tools.py` reads the CPU family/model
+  (`/proc/cpuinfo`, or `PROCESSOR_IDENTIFIER` on Windows), looks it up in `<platforms>` of
+  `tools.xml` (e.g. PTL), and takes `PTL_SINIT_….bin`. For a CPU not in that list it warns and
+  takes any `*SINIT*.bin`. To add a program, add one `<platform>` line.
 - AMISCE is optional: without it (non-AMI BIOS) it is reported `SKIPPED`, not missing, and BIOS
   knobs are set in BIOS Setup instead. Drop the whole `.7z` for your OS; only the needed files are
   taken.
@@ -134,6 +138,7 @@ names differ with the current list):
 ```
 Source folder: .../Downloads
 Current OS: linux
+Platform: PTL (CPU family 6 model 0xCC)
 Tools in config: 7
 Skipped (wrong OS): 1        ← MEInfoWin64.exe auto-skipped (Windows-only)
 Tools to deploy: 6
@@ -143,7 +148,7 @@ Tools to deploy: 6
 [OK]   FPT -> .../Tools
 [OK]   getsec64.efi -> .../Tools
 [OK]   Tpm2ProvFilesCBnT_v1.2.3/ -> .../Tools/Tpm2ProvFilesCBnT (renamed)
-[OK]   PTL_SINIT_v1_21_17_20251016_REL.bin -> .../Tools/PTL_SINIT.bin (renamed)
+[OK]   PTL_SINIT_v1_21_17_20251016_REL.bin -> .../Tools/SINIT.bin (renamed)
 --------------------------------------------------
 Done. 6/6 tools deployed successfully.
 
@@ -156,7 +161,7 @@ Tools to copy to EFI partition: 4
 [OK]   .../Tools/VtInfo.efi -> /boot/efi/EFI/VtInfo.efi
 [OK]   .../Tools/getsec64.efi -> /boot/efi/EFI/getsec64.efi
 [OK]   .../Tools/Tpm2ProvFilesCBnT -> /boot/efi/EFI/Tpm2ProvFilesCBnT
-[OK]   .../Tools/PTL_SINIT.bin -> /boot/efi/EFI/PTL_SINIT.bin
+[OK]   .../Tools/SINIT.bin -> /boot/efi/EFI/SINIT.bin
 --------------------------------------------------
 Done. 4/4 tools copied to EFI partition.
 ```
@@ -176,7 +181,7 @@ Done. 4/4 tools copied to EFI partition.
 | `MEInfo` / `MEInfo.exe` | `sut_meinfo_path_linux` / `sut_meinfo_path_windows` (`csme_config.yaml`) | `Tools/` (paths relative to the repo) |
 | `VTInfo.efi` | `vtinfo_efi_name` (`virtualization_config.yaml`) | EFI partition |
 | `Fpt.efi`, `MEInfo.efi` | `fpt_efi_name`, `meinfo_efi_name` (`eom_config.yaml`) | EFI partition |
-| `getsec64.efi`, `PTL_SINIT.bin`, `Tpm2ProvFilesCBnT/` | `getsec_tool`, `sinit_binary`, `tpm_prov_uefi_dir` (`txt_config.yaml`) | EFI partition |
+| `getsec64.efi`, `SINIT.bin`, `Tpm2ProvFilesCBnT/` | `getsec_tool`, `sinit_binary`, `tpm_prov_uefi_dir` (`txt_config.yaml`) | EFI partition |
 | `CapsuleApp.efi`, `BIOS_release.cap` | `capsule_tool_efi`, `capsule_file` (`firmware_config.yaml`) | EFI partition |
 | `Coreinfo64.exe` | `coreinfo_exe_path` (`aesni_config.yaml`) | `Tools/` (paths relative to the repo) |
 
