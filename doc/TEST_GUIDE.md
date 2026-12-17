@@ -60,7 +60,7 @@ also the `PRE_TEST_CHECKLIST` in the test file.
 - Python 3.10 or newer, `git`.
 - The licensed Intel tools for the tests you run — see [DEPENDENCIES.md](DEPENDENCIES.md).
 
-**Folders** (all relative to the repo folder `edge-platform-security-toolsuite/`)
+**Folders** (all relative to the repo folder `edge-platform-security-testsuite/`)
 
 | Folder | Content |
 |---|---|
@@ -93,7 +93,7 @@ Do this once per SUT.
 2. **Clone the repo onto the SUT** and go into it:
    ```bash
    git clone <repo_url> <folder>
-   cd <folder>/edge-platform-security-toolsuite
+   cd <folder>/edge-platform-security-testsuite
    ```
 3. **Drop the tool packages into `Downloads/`** (see [DEPENDENCIES.md](DEPENDENCIES.md)). You can
    also do this later.
@@ -198,7 +198,7 @@ Scheduler logon task themselves.
 1. **Clone the repo** and go into it:
    ```powershell
    git clone <repo_url> <folder>
-   cd <folder>\edge-platform-security-toolsuite
+   cd <folder>\edge-platform-security-testsuite
    ```
 2. **Drop the tool packages into `Downloads\`** (see [DEPENDENCIES.md](DEPENDENCIES.md)).
 3. **Run the setup script** (safe to re-run). It creates `..\venv`, installs `requirements.txt`,

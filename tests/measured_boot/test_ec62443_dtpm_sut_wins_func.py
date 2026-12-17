@@ -67,7 +67,7 @@ PRE-TEST (manual)
 
 RUN (on the Windows SUT — Administrator Command Prompt or PowerShell)
 ---
-  cd C:\\path\\to\\asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python -m pytest tests/measured_boot/test_ec62443_dtpm_sut_wins_func.py \\
       -v -s --setup-confirmed --yes
 """

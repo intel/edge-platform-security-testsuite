@@ -62,7 +62,7 @@ KEY WINDOWS DIFFERENCES vs Linux SUT variant
 
 RUN (on the Windows SUT directly — NOT via SSH from a remote controller)
 ---
-  cd C:\\path\\to\\asrock_repo
+  cd C:\\path\\to\\edge-platform-security-testsuite
   python -m pytest tests/csme/test_ec62443_csme_upid_sut_wins_func.py -v -s --setup-confirmed --yes
   (Run Command Prompt or PowerShell as Administrator for driver-level access)
 """

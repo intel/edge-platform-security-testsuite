@@ -54,7 +54,7 @@ CONFIG (cet_config.yaml)
 
 RUN (on SUT, Administrator PowerShell)
 ---------------------------------------
-  cd C:/path/to/asrock_repo
+  cd C:/path/to/edge-platform-security-testsuite
   python -m pytest tests/cet/test_ec62443_cet_sut_wins_func.py -v -s --setup-confirmed --yes
 """
 
