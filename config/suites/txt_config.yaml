@@ -21,7 +21,8 @@ msr_address: "0x981"
 # UEFI shell directory where getsec tool + SINIT binary live (relative to FS root)
 getsec_uefi_dir: "EFI"
 getsec_tool:     "getsec64.efi"
-sinit_binary:    "PTL_SINIT.bin"
+# Staged as SINIT.bin by deploy_tools.py from a PW-marked source; the original filename is logged.
+sinit_binary:    "SINIT.bin"
 
 # ---------------------------------------------------------------------------
 # UEFI Shell — TPM provisioning

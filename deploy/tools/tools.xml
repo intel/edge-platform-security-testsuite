@@ -14,7 +14,7 @@
     <!-- Each tool entry specifies the filename or folder name and destination -->
     <!-- type: "file" or "folder" (default: file) -->
     <!-- os: "windows", "linux", or "both" (default: both) -->
-    <!-- match: "exact", "version", or "prefix" (default: version) -->
+    <!-- match: "exact", "version", "prefix", "contains", or "pw" (default: version) -->
     <!--   exact   = only match the exact name -->
     <!--   version = also match name with a version string appended after a separator -->
     <!--             (e.g. VtInfo.efi matches VtInfo_v1.1.83.efi) -->
@@ -24,10 +24,14 @@
     <!--   any_ext = match ANY filename sharing the same extension, ignoring the stem -->
     <!--             entirely; use for tools with an unpredictable vendor-provided name -->
     <!--             (e.g. an Intel-provided .cap file with no fixed base name) -->
+    <!--   contains = match a filename containing the staged filename stem -->
+    <!--   pw      = for SINIT, match only filenames marked Production Worthy (PW) -->
     <!-- efi_destination: OPTIONAL. Path relative to <efi_mount> to also copy this tool -->
     <!--   to when copying onto the SUT EFI partition (e.g. "EFI" -> <efi_mount>/EFI/<filename>). -->
     <!--   Only set this for tools that are actually run from the UEFI shell -->
     <!--   (UEFI Shell can only read FAT volumes; see doc/DEPENDENCIES.md). -->
+    <!-- source_name: OPTIONAL. Name to search for in source_folder when it differs from the -->
+    <!--   staged <filename>. Matched with <match>. -->
     <!-- optional_reason: OPTIONAL. Marks a tool that not every SUT needs; the text is the -->
     <!--   reason shown when it is not provided. A missing optional tool is reported as -->
     <!--   SKIPPED (not MISSING/FAIL) and does not make the run exit non-zero. -->
@@ -160,11 +164,13 @@
         <component>TXTProvKits</component>
     </tool>
     <tool>
-        <filename>PTL_SINIT.bin</filename>
+        <!-- SINIT ACM for the TXT test. Select only a Production Worthy source from Downloads
+             and stage it as SINIT.bin (txt_config.yaml sinit_binary). -->
+        <filename>SINIT.bin</filename>
         <destination>./Tools</destination>
         <type>file</type>
         <os>both</os>
-        <match>version</match>
+        <match>pw</match>
         <efi_destination>EFI</efi_destination>
         <component>PTL_ACM</component>
     </tool>
