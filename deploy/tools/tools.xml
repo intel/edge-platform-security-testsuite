@@ -8,23 +8,13 @@
         <efi_mount>/boot/efi</efi_mount>
     </config>
 
-    <!-- Platforms, detected from the CPU (family/model as in Linux arch/x86/include/asm/intel-family.h). -->
-    <!-- The detected name replaces {platform} in a tool's <source_name>. A CPU not listed here -->
-    <!-- falls back to any file whose name contains the stem of <filename> (with a warning). -->
-    <!-- Add a program by adding a line; uncomment a line only once its file prefix is confirmed. -->
-    <platforms>
-        <platform name="PTL" family="6" models="0xCC,0xE5"/>   <!-- Panther Lake -->
-        <platform name="PTL" family="6" models="0xD5"/>        <!-- Wildcat Lake: uses the PTL SINIT -->
-        <!-- <platform name="NVL" family="18" models="0x01,0x03"/> --> <!-- Nova Lake -->
-    </platforms>
-
     <!-- Download links: see deploy/tools/download_links.xml; edit that file (not this one) -->
     <!-- when a link changes; tools below reference its <component> names by name. -->
 
     <!-- Each tool entry specifies the filename or folder name and destination -->
     <!-- type: "file" or "folder" (default: file) -->
     <!-- os: "windows", "linux", or "both" (default: both) -->
-    <!-- match: "exact", "version", or "prefix" (default: version) -->
+    <!-- match: "exact", "version", "prefix", "contains", or "pw" (default: version) -->
     <!--   exact   = only match the exact name -->
     <!--   version = also match name with a version string appended after a separator -->
     <!--             (e.g. VtInfo.efi matches VtInfo_v1.1.83.efi) -->
@@ -34,12 +24,14 @@
     <!--   any_ext = match ANY filename sharing the same extension, ignoring the stem -->
     <!--             entirely; use for tools with an unpredictable vendor-provided name -->
     <!--             (e.g. an Intel-provided .cap file with no fixed base name) -->
+    <!--   contains = match a filename containing the staged filename stem -->
+    <!--   pw      = for SINIT, match only filenames marked Production Worthy (PW) -->
     <!-- efi_destination: OPTIONAL. Path relative to <efi_mount> to also copy this tool -->
     <!--   to when copying onto the SUT EFI partition (e.g. "EFI" -> <efi_mount>/EFI/<filename>). -->
     <!--   Only set this for tools that are actually run from the UEFI shell -->
     <!--   (UEFI Shell can only read FAT volumes; see doc/DEPENDENCIES.md). -->
     <!-- source_name: OPTIONAL. Name to search for in source_folder when it differs from the -->
-    <!--   staged <filename>; may hold {platform} (see <platforms>). Matched with <match>. -->
+    <!--   staged <filename>. Matched with <match>. -->
     <!-- optional_reason: OPTIONAL. Marks a tool that not every SUT needs; the text is the -->
     <!--   reason shown when it is not provided. A missing optional tool is reported as -->
     <!--   SKIPPED (not MISSING/FAIL) and does not make the run exit non-zero. -->
@@ -172,14 +164,13 @@
         <component>TXTProvKits</component>
     </tool>
     <tool>
-        <!-- SINIT ACM for the TXT test. Staged as SINIT.bin on every program (txt_config.yaml
-             sinit_binary); the source file is picked by the platform detected from the CPU. -->
+                <!-- SINIT ACM for the TXT test. Select only a Production Worthy source from Downloads
+                         and stage it as SINIT.bin (txt_config.yaml sinit_binary). -->
         <filename>SINIT.bin</filename>
-        <source_name>{platform}_SINIT.bin</source_name>
         <destination>./Tools</destination>
         <type>file</type>
         <os>both</os>
-        <match>version</match>
+        <match>pw</match>
         <efi_destination>EFI</efi_destination>
         <component>PTL_ACM</component>
     </tool>
